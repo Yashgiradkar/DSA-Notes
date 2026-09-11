@@ -3,9 +3,9 @@ VI. Heap (Priority Queue) Patterns
 
 Pattern 42: Top K Elements
 
+# get the kth distinct element.
 
-//get the kth distinct element.
-
+```java
 class Solution {
     public int findKthLargestDistinct(int[] nums, int k) {
         Set<Integer> set = new HashSet<>();
@@ -27,6 +27,8 @@ class Solution {
         return minHeap.peek();
     }
 }
+```
+
 # 215. Kth Largest Element in an Array
 
 ## 1. Problem Understanding (Short)
@@ -941,28 +943,12 @@ class Solution {
 
     public int[][] kClosest(int[][] points, int k) {
 
-        PriorityQueue<int[]> maxHeap =
-                new PriorityQueue<>(
-                        (a, b) ->
-                        ((b[
-            0
-        ] * b[
-            0
-        ] + b[
-            1
-        ] * b[
-            1
-        ]) -
-                         (a[
-            0
-        ] * a[
-            0
-        ] + a[
-            1
-        ] * a[
-            1
-        ]))
-                );
+        PriorityQueue<int[]> maxHeap = new PriorityQueue<>(
+            (a, b) -> (
+                (b[0] * b[0] + b[1] * b[1])
+                - (a[0] * a[0] + a[1] * a[1])
+            )
+        );
 
         for (int[] point : points) {
 
@@ -973,14 +959,10 @@ class Solution {
             }
         }
 
-        int[][] result = new int[k
-        ][
-            2
-        ];
+        int[][] result = new int[k][2];
 
         for (int i = 0; i < k; i++) {
-            result[i
-            ] = maxHeap.poll();
+            result[i] = maxHeap.poll();
         }
 
         return result;
@@ -2710,51 +2692,30 @@ class Solution {
 
         List<List<Integer>> result = new ArrayList<>();
 
-        PriorityQueue<int[]> pq =
-            new PriorityQueue<>(
-                (a, b) ->
-                (nums1[a[
-                0
-            ]
-        ] + nums2[a[
-                1
-            ]
-        ])
-                - (nums1[b[
-                0
-            ]
-        ] + nums2[b[
-                1
-            ]
-        ])
-            );
+        PriorityQueue<int[]> pq = new PriorityQueue<>(
+            (a, b) ->
+                (nums1[a[0]] + nums2[a[1]])
+                - (nums1[b[0]] + nums2[b[1]])
+        );
 
+        // Add the first pair from each row.
         for (int i = 0; i < Math.min(nums1.length, k); i++) {
-            pq.offer(new int[]{i,
-                0
-            });
+            pq.offer(new int[]{i, 0});
         }
 
         while (!pq.isEmpty() && k-- > 0) {
-
             int[] curr = pq.poll();
 
-            int i = curr[
-                0
-            ];
-            int j = curr[
-                1
-            ];
+            int i = curr[0];
+            int j = curr[1];
 
             result.add(
-                Arrays.asList(nums1[i
-            ], nums2[j
-            ])
+                Arrays.asList(nums1[i], nums2[j])
             );
 
+            // Move to the next element in the same row.
             if (j + 1 < nums2.length) {
-                pq.offer(new int[]{i, j + 1
-                });
+                pq.offer(new int[]{i, j + 1});
             }
         }
 
@@ -3333,31 +3294,22 @@ Use a Min Heap storing meeting end times.
 ```java
 class Solution {
     public int minMeetingRooms(int[][] intervals) {
+        Arrays.sort(
+            intervals,
+            (a, b) -> a[0] - b[0]
+        );
 
-        Arrays.sort(intervals, (a, b) -> a[
-            0
-        ] - b[
-            0
-        ]);
-
-        PriorityQueue<Integer> minHeap =
-                new PriorityQueue<>();
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
 
         for (int[] meeting : intervals) {
 
             if (!minHeap.isEmpty()
-                    && minHeap.peek() <= meeting[
-                0
-            ]) {
+                    && minHeap.peek() <= meeting[0]) {
 
                 minHeap.poll();
             }
-
-            minHeap.offer(meeting[
-                1
-            ]);
+            minHeap.offer(meeting[1]);
         }
-
         return minHeap.size();
     }
 }
@@ -3504,73 +3456,48 @@ Use a Max Heap.
 class Solution {
 
     public String reorganizeString(String s) {
-
-        int[] freq = new int[
-            26
-        ];
-
+        int[] freq = new int[26];
         for (char c : s.toCharArray()) {
-            freq[c - 'a'
-            ]++;
+            freq[c - 'a']++;
         }
 
         PriorityQueue<int[]> maxHeap =
-                new PriorityQueue<>(
-                        (a, b) -> b[
-            1
-        ] - a[
-            1
-        ]);
+            new PriorityQueue<>(
+                (a, b) -> b[1] - a[1]
+            );
 
         for (int i = 0; i < 26; i++) {
-            if (freq[i
-            ] > 0) {
+            if (freq[i] > 0) {
                 maxHeap.offer(
-                        new int[]{i, freq[i
-                    ]
-                });
+                    new int[]{i, freq[i]}
+                );
             }
         }
 
         StringBuilder result = new StringBuilder();
 
         while (maxHeap.size() >= 2) {
-
             int[] first = maxHeap.poll();
             int[] second = maxHeap.poll();
 
-            result.append((char)(first[
-                0
-            ] + 'a'));
-            result.append((char)(second[
-                0
-            ] + 'a'));
+            result.append((char) (first[0] + 'a'));
+            result.append((char) (second[0] + 'a'));
 
-            if (--first[
-                1
-            ] > 0)
+            if (--first[1] > 0) {
                 maxHeap.offer(first);
-
-            if (--second[
-                1
-            ] > 0)
+            }
+            if (--second[1] > 0) {
                 maxHeap.offer(second);
+            }
         }
 
         if (!maxHeap.isEmpty()) {
-
             int[] last = maxHeap.poll();
-
-            if (last[
-                1
-            ] > 1)
+            if (last[1] > 1) {
                 return "";
-
-            result.append((char)(last[
-                0
-            ] + 'a'));
+            }
+            result.append((char) (last[0] + 'a'));
         }
-
         return result.toString();
     }
 }
@@ -4045,35 +3972,25 @@ to the largest climbs seen so far.
 
 ```java
 class Solution {
-
-    public int furthestBuilding(
-            int[] heights,
-            int bricks,
-            int ladders) {
-
+    public int furthestBuilding(int[] heights, int bricks, int ladders) {
         PriorityQueue<Integer> minHeap =
-                new PriorityQueue<>();
+            new PriorityQueue<>();
 
         for (int i = 0; i < heights.length - 1; i++) {
+            int climb = heights[i + 1] - heights[i];
 
-            int climb =
-                    heights[i + 1
-            ] - heights[i
-            ];
-
-            if (climb <= 0)
+            if (climb <= 0) {
                 continue;
-
+            }
             minHeap.offer(climb);
 
             if (minHeap.size() > ladders) {
                 bricks -= minHeap.poll();
             }
-
-            if (bricks < 0)
+            if (bricks < 0) {
                 return i;
+            }
         }
-
         return heights.length - 1;
     }
 }

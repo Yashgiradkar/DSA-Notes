@@ -615,16 +615,9 @@ O(1)
 
 ## 1. Problem Understanding
 
-Versions:
-
-```text id="fbv1"1 ... n
-```
-
-At some point versions become bad.
-
 Find:
 
-```text id="fbv2"
+```text
 First Bad Version
 ```
 
@@ -636,7 +629,7 @@ Check versions sequentially.
 
 ### Time Complexity
 
-```text id="fbv3"
+```text
 O(n)
 ```
 
@@ -1614,10 +1607,7 @@ Mastering these variations makes it much easier to solve advanced binary search 
 ----------------------------------------------------------------------------------------------
 
 
-----------------------------------------------------------------------------------------------
-Pattern 60: Find Min/Max in Rotated Sorted Array
-----------------------------------------------------------------------------------------------
-# Pattern 95: Binary Search in Rotated Sorted Array
+# Pattern 60: Find Min/Max in Rotated Sorted Array
 
 This is one of the most frequently tested Binary Search patterns in coding interviews.
 
@@ -1775,38 +1765,27 @@ class Solution {
 
         while (left <= right) {
 
-            int mid =
-                left + (right - left) / 2;
+            int mid = left + (right - left) / 2;
 
-            if (nums[mid
-            ] == target) {
+            if (nums[mid] == target) {
                 return mid;
             }
 
-            if (nums[left
-            ] <= nums[mid
-            ]) {
+            // Left half is sorted
+            if (nums[left] <= nums[mid]) {
 
-                if (target >= nums[left
-                ]
-                        && target < nums[mid
-                ]) {
-
+                if (target >= nums[left] && target < nums[mid]) {
                     right = mid - 1;
                 } else {
-
                     left = mid + 1;
                 }
+
             } else {
 
-                if (target > nums[mid
-                ]
-                        && target <= nums[right
-                ]) {
-
+                // Right half is sorted
+                if (target > nums[mid] && target <= nums[right]) {
                     left = mid + 1;
                 } else {
-
                     right = mid - 1;
                 }
             }
@@ -1983,57 +1962,37 @@ Otherwise use the same logic as Problem 33.
 ```java id="rsa26"
 class Solution {
 
-    public boolean search(int[] nums,
-                          int target) {
+    public boolean search(int[] nums, int target) {
 
         int left = 0;
         int right = nums.length - 1;
 
         while (left <= right) {
 
-            int mid =
-                left + (right - left) / 2;
+            int mid = left + (right - left) / 2;
 
-            if (nums[mid
-            ] == target) {
+            if (nums[mid] == target) {
                 return true;
             }
 
-            if (nums[left
-            ] == nums[mid
-            ]
-                    && nums[mid
-            ] == nums[right
-            ]) {
-
+            if (nums[left] == nums[mid] && nums[mid] == nums[right]) {
                 left++;
                 right--;
-            }
+            } else if (nums[left] <= nums[mid]) {
 
-            else if (nums[left
-            ] <= nums[mid
-            ]) {
-
-                if (target >= nums[left
-                ]
-                        && target < nums[mid
-                ]) {
-
+                // Left half is sorted
+                if (target >= nums[left] && target < nums[mid]) {
                     right = mid - 1;
                 } else {
-
                     left = mid + 1;
                 }
+
             } else {
 
-                if (target > nums[mid
-                ]
-                        && target <= nums[right
-                ]) {
-
+                // Right half is sorted
+                if (target > nums[mid] && target <= nums[right]) {
                     left = mid + 1;
                 } else {
-
                     right = mid - 1;
                 }
             }
@@ -2183,30 +2142,20 @@ Minimum lies left including mid.
 
 ```java id="rsa37"
 class Solution {
-
     public int findMin(int[] nums) {
-
         int left = 0;
         int right = nums.length - 1;
 
         while (left < right) {
+            int mid = left + (right - left) / 2;
 
-            int mid =
-                left + (right - left) / 2;
-
-            if (nums[mid
-            ] > nums[right
-            ]) {
-
+            if (nums[mid] > nums[right]) {
                 left = mid + 1;
             } else {
-
                 right = mid;
             }
         }
-
-        return nums[left
-        ];
+        return nums[left];
     }
 }
 ```
@@ -2494,26 +2443,16 @@ Peak exists on the left including mid.
 class Solution {
 
     public int findPeakElement(int[] nums) {
-
         int left = 0;
         int right = nums.length - 1;
-
         while (left < right) {
-
-            int mid =
-                left + (right - left) / 2;
-
-            if (nums[mid
-            ] < nums[mid + 1
-            ]) {
-
+            int mid = left + (right - left) / 2;
+            if (nums[mid] < nums[mid + 1]) {
                 left = mid + 1;
             } else {
-
                 right = mid;
             }
         }
-
         return left;
     }
 }
@@ -5007,7 +4946,7 @@ Otherwise move left.
 
 ## Java Code (Optimal)
 
-```java
+```
 class Solution {
     public List<Integer> findClosestElements(int[] arr, int k, int x) {
 
@@ -5058,6 +4997,7 @@ class Solution {
 > If the answer is a fixed-size window inside a sorted array, think about Binary Search on the window's starting index.
 
 ---
+```
 
 ## Complexity Analysis
 

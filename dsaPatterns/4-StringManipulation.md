@@ -595,7 +595,7 @@ aet -> [eat, tea, ate
 ---
 
 ## 4. Java Code (Optimal Solution)
-
+```java
 class Solution {
     public List<List<String>> groupAnagrams(String[] strs) {
 
@@ -618,7 +618,7 @@ class Solution {
         return new ArrayList<>(map.values());
     }
 }
-
+```
 ---
 
 ## 5. Algorithm
@@ -2469,8 +2469,7 @@ O(max(m, n))
 
 ---
 
-# Pattern Connection Between 43,
-415, and 67
+# Pattern Connection Between 43,415, and 67
 
 | Problem              | Core Idea               | Pattern                   |
 | -------------------- | ----------------------- | ------------------------- |
