@@ -581,45 +581,30 @@ Use Sliding Window.
 ```java
 class Solution {
     public int[] resultsArray(int[] nums, int k) {
-
         int n = nums.length;
 
-        if (k == 1)
+        if (k == 1) {
             return nums;
+        }
 
-        int[] ans = new int[n - k + 1
-        ];
-
+        int[] ans = new int[n - k + 1];
         int consecutive = 0;
 
         for (int i = 0; i < k - 1; i++) {
-            if (nums[i
-            ] + 1 == nums[i + 1
-            ])
+            if (nums[i] + 1 == nums[i + 1]) {
                 consecutive++;
+            }
         }
-
-        ans[
-            0
-        ] = consecutive == k - 1 ? nums[k - 1
-        ] : -1;
+        ans[0] = consecutive == k - 1 ? nums[k - 1] : -1;
 
         for (int i = k; i < n; i++) {
-
-            if (nums[i - k
-            ] + 1 == nums[i - k + 1
-            ])
+            if (nums[i - k] + 1 == nums[i - k + 1]) {
                 consecutive--;
-
-            if (nums[i - 1
-            ] + 1 == nums[i
-            ])
+            }
+            if (nums[i - 1] + 1 == nums[i]) {
                 consecutive++;
-
-            ans[i - k + 1
-            ] =
-                    consecutive == k - 1 ? nums[i
-            ] : -1;
+            }
+            ans[i - k + 1] = consecutive == k - 1 ? nums[i] : -1;
         }
 
         return ans;
@@ -756,64 +741,44 @@ This is the intended solution for Part I.
 ## 4. Java Code (Optimal)
 
 ```java
+import java.util.*;
+
 class Solution {
     public int[] findXSum(int[] nums, int k, int x) {
-
         int n = nums.length;
-        int[] ans = new int[n - k + 1
-        ];
+        int[] ans = new int[n - k + 1];
 
         for (int start = 0; start <= n - k; start++) {
-
             Map<Integer, Integer> freq = new HashMap<>();
 
             for (int i = start; i < start + k; i++) {
-                freq.put(nums[i
-                ],
-                        freq.getOrDefault(nums[i
-                ],
-                0) + 1);
+                freq.put(
+                    nums[i],
+                    freq.getOrDefault(nums[i], 0) + 1
+                );
             }
 
             List<int[]> list = new ArrayList<>();
 
             for (Map.Entry<Integer, Integer> e : freq.entrySet()) {
-                list.add(new int[]{e.getKey(), e.getValue()
-                });
+                list.add(new int[]{e.getKey(), e.getValue()});
             }
-
             list.sort((a, b) -> {
-                if (a[
-                    1
-                ] != b[
-                    1
-                ])
-                    return b[
-                    1
-                ] - a[
-                    1
-                ];
-                return b[
-                    0
-                ] - a[
-                    0
-                ];
+                if (a[1] != b[1]) {
+                    return b[1] - a[1];
+                }
+
+                return b[0] - a[0];
             });
 
             int sum = 0;
 
             for (int i = 0; i < Math.min(x, list.size()); i++) {
-                sum += list.get(i)[
-                    0
-                ] * list.get(i)[
-                    1
-                ];
+                sum += list.get(i)[0] * list.get(i)[1];
             }
 
-            ans[start
-            ] = sum;
+            ans[start] = sum;
         }
-
         return ans;
     }
 }
@@ -964,13 +929,10 @@ class Solution {
                 set.remove(s.charAt(left));
                 left++;
             }
-
             set.add(s.charAt(right));
 
-            maxLen = Math.max(maxLen,
-                    right - left + 1);
+            maxLen = Math.max(maxLen, right - left + 1);
         }
-
         return maxLen;
     }
 }
@@ -1297,33 +1259,22 @@ Process:
 
 ```java
 class Solution {
-
     public int minSubArrayLen(int target, int[] nums) {
-
         int left = 0;
         int sum = 0;
-
         int minLen = Integer.MAX_VALUE;
 
         for (int right = 0; right < nums.length; right++) {
-
-            sum += nums[right
-            ];
+            sum += nums[right];
 
             while (sum >= target) {
+                minLen = Math.min(minLen, right - left + 1);
 
-                minLen = Math.min(minLen,
-                        right - left + 1);
-
-                sum -= nums[left
-                ];
+                sum -= nums[left];
                 left++;
             }
         }
-
-        return minLen == Integer.MAX_VALUE
-                ? 0
-                : minLen;
+        return minLen == Integer.MAX_VALUE ? 0 : minLen;
     }
 }
 ```
@@ -1473,16 +1424,13 @@ class Solution {
 
         for (int i = 0; i < nums.length; i++) {
 
-            if (window.contains(nums[i
-            ]))
+            if (window.contains(nums[i]))
                 return true;
 
-            window.add(nums[i
-            ]);
+            window.add(nums[i]);
 
             if (i >= k) {
-                window.remove(nums[i - k
-                ]);
+                window.remove(nums[i - k]);
             }
         }
 
@@ -1630,38 +1578,22 @@ Shrink from left.
 
 ```java
 class Solution {
-
     public int characterReplacement(String s, int k) {
-
-        int[] freq = new int[
-            26
-        ];
-
+        int[] freq = new int[26];
         int left = 0;
         int maxFreq = 0;
         int answer = 0;
 
         for (int right = 0; right < s.length(); right++) {
 
-            maxFreq = Math.max(
-                    maxFreq,
-                    ++freq[s.charAt(right) - 'A'
-            ]
-            );
-
+            maxFreq = Math.max(maxFreq, ++freq[s.charAt(right) - 'A']);
+            
             while ((right - left + 1) - maxFreq > k) {
-
-                freq[s.charAt(left) - 'A'
-                ]--;
+                freq[s.charAt(left) - 'A']--;
                 left++;
             }
-
-            answer = Math.max(
-                    answer,
-                    right - left + 1
-            );
+            answer = Math.max(answer, right - left + 1);
         }
-
         return answer;
     }
 }
@@ -1817,12 +1749,10 @@ class Solution {
 
         for (int right = 0; right < nums.length; right++) {
 
-            product *= nums[right
-            ];
+            product *= nums[right];
 
             while (product >= k) {
-                product /= nums[left
-                ];
+                product /= nums[left];
                 left++;
             }
 
@@ -1949,34 +1879,22 @@ Track maximum window length.
 class Solution {
     public int totalFruit(int[] fruits) {
         Map<Integer, Integer> map = new HashMap<>();
-
         int left = 0;
         int maxLen = 0;
 
         for (int right = 0; right < fruits.length; right++) {
-            map.put(fruits[right
-            ],
-                    map.getOrDefault(fruits[right
-            ],
-            0) + 1);
+            map.put(fruits[right], map.getOrDefault(fruits[right], 0) + 1);
 
             while (map.size() > 2) {
-                map.put(fruits[left
-                ], map.get(fruits[left
-                ]) - 1);
+                map.put(fruits[left], map.get(fruits[left]) - 1);
 
-                if (map.get(fruits[left
-                ]) == 0) {
-                    map.remove(fruits[left
-                    ]);
+                if (map.get(fruits[left]) == 0) {
+                    map.remove(fruits[left]);
                 }
-
                 left++;
             }
-
             maxLen = Math.max(maxLen, right - left + 1);
         }
-
         return maxLen;
     }
 }
@@ -2085,31 +2003,22 @@ Track maximum length.
 ```java
 class Solution {
     public int longestOnes(int[] nums, int k) {
-
         int left = 0;
         int zeroCount = 0;
         int maxLen = 0;
 
         for (int right = 0; right < nums.length; right++) {
-
-            if (nums[right
-            ] == 0) {
+            if (nums[right] == 0) {
                 zeroCount++;
             }
-
             while (zeroCount > k) {
-
-                if (nums[left
-                ] == 0) {
+                if (nums[left] == 0) {
                     zeroCount--;
                 }
-
                 left++;
             }
-
             maxLen = Math.max(maxLen, right - left + 1);
         }
-
         return maxLen;
     }
 }
@@ -2374,35 +2283,27 @@ because one element must be deleted.
 ```java
 class Solution {
     public int longestSubarray(int[] nums) {
-
         int left = 0;
         int zeroCount = 0;
         int maxLen = 0;
 
         for (int right = 0; right < nums.length; right++) {
-
-            if (nums[right
-            ] == 0) {
+            if (nums[right] == 0) {
                 zeroCount++;
             }
 
             while (zeroCount > 1) {
-
-                if (nums[left
-                ] == 0) {
+                if (nums[left] == 0) {
                     zeroCount--;
                 }
-
                 left++;
             }
-
-            maxLen = Math.max(maxLen,
-                    right - left);
+            maxLen = Math.max(maxLen, right - left);
         }
-
         return maxLen;
     }
 }
+
 ```
 
 ---
@@ -2692,32 +2593,20 @@ If required > k:
 ```java
 class Solution {
     public int maxFrequency(int[] nums, int k) {
-
         Arrays.sort(nums);
 
         long currentSum = 0;
-
         int left = 0;
         int maxFreq = 0;
-
         for (int right = 0; right < nums.length; right++) {
+            currentSum += nums[right];
 
-            currentSum += nums[right
-            ];
-
-            while ((long)(right - left + 1) * nums[right
-            ]
-                    - currentSum > k) {
-
-                currentSum -= nums[left
-                ];
+            while ((long) (right - left + 1) * nums[right] - currentSum > k) {
+                currentSum -= nums[left];
                 left++;
             }
-
-            maxFreq = Math.max(maxFreq,
-                    right - left + 1);
+            maxFreq = Math.max(maxFreq, right - left + 1);
         }
-
         return maxFreq;
     }
 }
@@ -2843,36 +2732,26 @@ class Solution {
 
         for (int right = 0; right < nums.length; right++) {
 
-            sum += nums[right
-            ];
+            // Add current element to window
+            sum += nums[right];
 
-            map.put(nums[right
-            ],
-                    map.getOrDefault(nums[right
-            ],
-            0) + 1);
+            map.put(nums[right], map.getOrDefault(nums[right], 0) + 1);
 
+            // Shrink window if size exceeds k
             if (right - left + 1 > k) {
 
-                sum -= nums[left
-                ];
+                sum -= nums[left];
 
-                map.put(nums[left
-                ],
-                        map.get(nums[left
-                ]) - 1);
+                map.put(nums[left], map.get(nums[left]) - 1);
 
-                if (map.get(nums[left
-                ]) == 0) {
-                    map.remove(nums[left
-                    ]);
+                if (map.get(nums[left]) == 0) {
+                    map.remove(nums[left]);
                 }
-
                 left++;
             }
 
-            if (right - left + 1 == k
-                    && map.size() == k) {
+            // Check window size and distinct elements
+            if (right - left + 1 == k && map.size() == k) {
 
                 maxSum = Math.max(maxSum, sum);
             }

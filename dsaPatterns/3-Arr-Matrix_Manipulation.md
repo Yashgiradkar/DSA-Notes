@@ -288,7 +288,7 @@ Reverse remaining elements
 class Solution {
     public void rotate(int[] nums, int k) {
         int n = nums.length;
-
+        // rotating an array by its length returns the original array.
         k %= n;
 
         reverse(nums, 0, n - 1);

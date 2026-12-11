@@ -287,19 +287,11 @@ import java.util.*;
 
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
-
         Map<Integer, Integer> freqMap = new HashMap<>();
-
         for (int num : nums) {
-            freqMap.put(num, freqMap.getOrDefault(num,
-            0) + 1);
+            freqMap.put(num, freqMap.getOrDefault(num, 0) + 1);
         }
-
-        PriorityQueue<Integer> minHeap =
-                new PriorityQueue<>(
-                        (a, b) -> freqMap.get(a) - freqMap.get(b)
-                );
-
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>((a, b) -> freqMap.get(a) - freqMap.get(b));
         for (int num : freqMap.keySet()) {
             minHeap.offer(num);
 
@@ -308,14 +300,11 @@ class Solution {
             }
         }
 
-        int[] result = new int[k
-        ];
+        int[] result = new int[k];
 
         for (int i = k - 1; i >= 0; i--) {
-            result[i
-            ] = minHeap.poll();
+            result[i] = minHeap.poll();
         }
-
         return result;
     }
 }
@@ -1896,36 +1885,25 @@ which are available in O(1).
 import java.util.*;
 
 class MedianFinder {
-
     private PriorityQueue<Integer> maxHeap;
     private PriorityQueue<Integer> minHeap;
 
     public MedianFinder() {
-
-        maxHeap =
-                new PriorityQueue<>(Collections.reverseOrder());
-
-        minHeap =
-                new PriorityQueue<>();
+        maxHeap = new PriorityQueue<>(Collections.reverseOrder());
+        minHeap = new PriorityQueue<>();
     }
-
     public void addNum(int num) {
-
         maxHeap.offer(num);
-
         minHeap.offer(maxHeap.poll());
 
         if (minHeap.size() > maxHeap.size()) {
             maxHeap.offer(minHeap.poll());
         }
     }
-
     public double findMedian() {
-
         if (maxHeap.size() > minHeap.size()) {
             return maxHeap.peek();
         }
-
         return (maxHeap.peek() + minHeap.peek()) / 2.0;
     }
 }
@@ -2410,7 +2388,7 @@ This progression (703 → 295 → 1825) is a common interview sequence testing i
 
 
 ----------------------------------------------------------------------------------------------
-Pattern 44: Kf-way Merge
+Pattern 44: K-way Merge
 ----------------------------------------------------------------------------------------------
 
 # Heap / Priority Queue Pattern
@@ -2685,10 +2663,7 @@ Take smallest pair and push next column.
 
 ```java
 class Solution {
-    public List<List<Integer>> kSmallestPairs(
-            int[] nums1,
-            int[] nums2,
-            int k) {
+    public List<List<Integer>> kSmallestPairs(int[] nums1, int[] nums2, int k) {
 
         List<List<Integer>> result = new ArrayList<>();
 
@@ -2824,62 +2799,26 @@ Exactly same as Merge K Sorted Lists.
 
 ```java
 class Solution {
-
     public int kthSmallest(int[][] matrix, int k) {
-
         int n = matrix.length;
-
-        PriorityQueue<int[]> pq =
-            new PriorityQueue<>(
-                (a, b) ->
-                matrix[a[
-                0
-            ]
-        ][a[
-                1
-            ]
-        ]
-                - matrix[b[
-                0
-            ]
-        ][b[
-                1
-            ]
-        ]
-            );
-
+        PriorityQueue<int[]> pq = new PriorityQueue<>(
+            (a, b) -> matrix[a[0]][a[1]] - matrix[b[0]][b[1]]
+        );
         for (int r = 0; r < n; r++) {
-            pq.offer(new int[]{r,
-                0
-            });
+            pq.offer(new int[]{r, 0});
         }
-
         while (--k > 0) {
-
             int[] curr = pq.poll();
 
-            int row = curr[
-                0
-            ];
-            int col = curr[
-                1
-            ];
+            int row = curr[0];
+            int col = curr[1];
 
             if (col + 1 < n) {
-                pq.offer(new int[]{row, col + 1
-                });
+                pq.offer(new int[]{row, col + 1});
             }
         }
-
         int[] ans = pq.poll();
-
-        return matrix[ans[
-                0
-            ]
-        ][ans[
-                1
-            ]
-        ];
+        return matrix[ans[0]][ans[1]];
     }
 }
 ```
@@ -3036,73 +2975,40 @@ Stop when one list gets exhausted.
 
 ```java
 class Solution {
-
     public int[] smallestRange(List<List<Integer>> nums) {
-
-        PriorityQueue<int[]> pq =
-            new PriorityQueue<>(
-                (a, b) -> a[
-            0
-        ] - b[
-            0
-        ]
-            );
-
+        PriorityQueue<int[]> pq = new PriorityQueue<>(
+            (a, b) -> a[0] - b[0]
+        );
         int max = Integer.MIN_VALUE;
 
         for (int i = 0; i < nums.size(); i++) {
-
             int value = nums.get(i).get(0);
-
-            pq.offer(new int[]{value, i,
-                0
-            });
-
+            pq.offer(new int[]{value, i, 0});
             max = Math.max(max, value);
         }
-
         int start = 0;
         int end = Integer.MAX_VALUE;
 
         while (pq.size() == nums.size()) {
-
             int[] curr = pq.poll();
-
-            int min = curr[
-                0
-            ];
+            int min = curr[0];
 
             if (max - min < end - start) {
                 start = min;
                 end = max;
             }
-
-            int row = curr[
-                1
-            ];
-            int col = curr[
-                2
-            ];
+            int row = curr[1];
+            int col = curr[2];
 
             if (col + 1 < nums.get(row).size()) {
+                int next = nums.get(row).get(col + 1);
 
-                int next =
-                    nums.get(row).get(col + 1);
-
-                pq.offer(
-                    new int[]{
-                        next,
-                        row,
-                        col + 1
-                }
-                );
+                pq.offer(new int[]{next, row, col + 1});
 
                 max = Math.max(max, next);
             }
         }
-
-        return new int[]{start, end
-        };
+        return new int[]{start, end};
     }
 }
 ```
@@ -3294,18 +3200,13 @@ Use a Min Heap storing meeting end times.
 ```java
 class Solution {
     public int minMeetingRooms(int[][] intervals) {
-        Arrays.sort(
-            intervals,
-            (a, b) -> a[0] - b[0]
-        );
+        Arrays.sort(intervals, (a, b) -> a[0] - b[0] );
 
         PriorityQueue<Integer> minHeap = new PriorityQueue<>();
 
         for (int[] meeting : intervals) {
-
-            if (!minHeap.isEmpty()
-                    && minHeap.peek() <= meeting[0]) {
-
+            //earliestMeetingEndTime <= currentMeetingStartTime
+            if (!minHeap.isEmpty()  && minHeap.peek() <= meeting[0]) {
                 minHeap.poll();
             }
             minHeap.offer(meeting[1]);
@@ -3461,16 +3362,11 @@ class Solution {
             freq[c - 'a']++;
         }
 
-        PriorityQueue<int[]> maxHeap =
-            new PriorityQueue<>(
-                (a, b) -> b[1] - a[1]
-            );
+        PriorityQueue<int[]> maxHeap = new PriorityQueue<>( (a, b) -> b[1] - a[1] );
 
         for (int i = 0; i < 26; i++) {
             if (freq[i] > 0) {
-                maxHeap.offer(
-                    new int[]{i, freq[i]}
-                );
+                maxHeap.offer( new int[]{i, freq[i]} );
             }
         }
 

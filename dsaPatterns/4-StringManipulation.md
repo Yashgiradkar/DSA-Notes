@@ -76,24 +76,30 @@ The middle digit can be ignored.
 ### Java Code
 
 ```java
+
 class Solution {
     public boolean isPalindrome(int x) {
-
-        if (x < 0 || (x % 10 == 0 && x != 0)) {
+        // Negative numbers and numbers ending in 0 are not palindromes
+        if (x < 0 || (x != 0 && x % 10 == 0)) {
             return false;
         }
+        int reversed = 0;
 
-        int reversedHalf = 0;
+        // Reverse only the second half of the number
+        while (x > reversed) {
+            // Extract the last digit and add it to reversed
+            int digit = x % 10;
+            reversed = reversed * 10 + digit;
 
-        while (x > reversedHalf) {
-            reversedHalf = reversedHalf * 10 + x % 10;
-            x /= 10;
+            // Remove the last digit from x
+            x = x / 10;
         }
-
-        return x == reversedHalf ||
-               x == reversedHalf / 10;
+        // Even number of digits: both halves must be equal
+        // Odd number of digits: ignore the middle digit in reversed
+        return x == reversed || x == reversed / 10;
     }
 }
+
 ```
 
 ### Time Complexity
@@ -351,42 +357,29 @@ If either remaining substring is a palindrome, return true.
 
 ```java
 class Solution {
-
     public boolean validPalindrome(String s) {
-
         int left = 0;
         int right = s.length() - 1;
 
         while (left < right) {
-
             if (s.charAt(left) != s.charAt(right)) {
 
-                return isPalindrome(s, left + 1, right)
-                    || isPalindrome(s, left, right - 1);
+                return isPalindrome(s, left + 1, right) || isPalindrome(s, left, right - 1);
             }
-
             left++;
             right--;
         }
-
         return true;
     }
 
-    private boolean isPalindrome(
-            String s,
-            int left,
-            int right) {
-
+    private boolean isPalindrome(String s,int left,int right) {
         while (left < right) {
-
             if (s.charAt(left) != s.charAt(right)) {
                 return false;
             }
-
             left++;
             right--;
         }
-
         return true;
     }
 }
@@ -779,28 +772,20 @@ If all frequencies become zero, the strings are anagrams.
 ```java id="u9m4a7"
 class Solution {
     public boolean isAnagram(String s, String t) {
-
         if (s.length() != t.length()) {
             return false;
         }
-
-        int[] freq = new int[
-            26
-        ];
+        int[] freq = new int[26];
 
         for (int i = 0; i < s.length(); i++) {
-            freq[s.charAt(i) - 'a'
-            ]++;
-            freq[t.charAt(i) - 'a'
-            ]--;
+            freq[s.charAt(i) - 'a']++;
+            freq[t.charAt(i) - 'a']--;
         }
-
         for (int count : freq) {
             if (count != 0) {
                 return false;
             }
         }
-
         return true;
     }
 }
@@ -2024,34 +2009,25 @@ class Solution {
         if (num1.equals("0") || num2.equals("0")) {
             return "0";
         }
-
         int m = num1.length();
         int n = num2.length();
 
-        int[] result = new int[m + n
-        ];
+        int[] result = new int[m + n];
 
         for (int i = m - 1; i >= 0; i--) {
-
             for (int j = n - 1; j >= 0; j--) {
 
-                int mul =
-                    (num1.charAt(i) - '0') *
-                    (num2.charAt(j) - '0');
+                int mul = (num1.charAt(i) - '0') * (num2.charAt(j) - '0');
 
                 int p1 = i + j;
                 int p2 = i + j + 1;
 
-                int sum = mul + result[p2
-                ];
+                int sum = mul + result[p2];
 
-                result[p2
-                ] = sum % 10;
-                result[p1
-                ] += sum / 10;
+                result[p2] = sum % 10;
+                result[p1] += sum / 10;
             }
         }
-
         StringBuilder sb = new StringBuilder();
 
         for (int num : result) {
@@ -2059,7 +2035,6 @@ class Solution {
                 sb.append(num);
             }
         }
-
         return sb.toString();
     }
 }
@@ -2618,65 +2593,58 @@ LPS = Longest Prefix which is also Suffix
 
 ```java id="kmp11"
 class Solution {
-
     public int strStr(String haystack, String needle) {
-
+        // Precompute prefix-suffix matches for efficient fallback
         int[] lps = buildLPS(needle);
 
-        int i = 0;
-        int j = 0;
+        int i = 0; // Pointer for haystack
+        int j = 0; // Pointer for needle
 
         while (i < haystack.length()) {
-
+            // If characters match, advance both pointers
             if (haystack.charAt(i) == needle.charAt(j)) {
                 i++;
                 j++;
             }
-
+            // Entire needle matched; return starting index
             if (j == needle.length()) {
                 return i - j;
             }
-
+            // On mismatch, reuse LPS to avoid restarting
             else if (i < haystack.length()
                     && haystack.charAt(i) != needle.charAt(j)) {
 
                 if (j != 0) {
-                    j = lps[j - 1
-                    ];
+                    j = lps[j - 1]; // Fall back to the longest valid prefix
                 } else {
-                    i++;
+                    i++; // No prefix matched; check next text character
                 }
             }
         }
-
-        return -1;
+        return -1; // Needle not found
     }
 
     private int[] buildLPS(String pattern) {
+        int[] lps = new int[pattern.length()];
 
-        int[] lps = new int[pattern.length()
-        ];
-
-        int len = 0;
-        int i = 1;
+        int len = 0; // Length of the current matching prefix-suffix
+        int i = 1;   // Start from the second character
 
         while (i < pattern.length()) {
-
+            // Matching characters extend the prefix-suffix
             if (pattern.charAt(i) == pattern.charAt(len)) {
-                lps[i++
-                ] = ++len;
+                lps[i++] = ++len;
             } else {
 
                 if (len != 0) {
-                    len = lps[len - 1
-                    ];
+                    // Try a shorter prefix without moving i
+                    len = lps[len - 1];
                 } else {
-                    lps[i++
-                    ] = 0;
+                    // No matching prefix-suffix exists
+                    lps[i++] = 0;
                 }
             }
         }
-
         return lps;
     }
 }

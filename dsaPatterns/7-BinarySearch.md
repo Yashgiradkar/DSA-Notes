@@ -125,27 +125,21 @@ left pointer becomes insertion index
 ```java
 class Solution {
     public int searchInsert(int[] nums, int target) {
-
         int left = 0;
         int right = nums.length - 1;
 
         while (left <= right) {
-
             int mid = left + (right - left) / 2;
 
-            if (nums[mid
-            ] == target) {
+            if (nums[mid] == target) {
                 return mid;
             }
-
-            if (nums[mid
-            ] < target) {
+            if (nums[mid] < target) {
                 left = mid + 1;
             } else {
                 right = mid - 1;
             }
         }
-
         return left;
     }
 }
@@ -447,40 +441,28 @@ Perform standard binary search.
 
 ```java
 class Solution {
-
-    public boolean searchMatrix(int[][] matrix,
-                                int target) {
-
+    public boolean searchMatrix(int[][] matrix,int target) {
         int rows = matrix.length;
-        int cols = matrix[
-            0
-        ].length;
-
+        int cols = matrix[0].length;
         int left = 0;
         int right = rows * cols - 1;
-
         while (left <= right) {
 
             int mid = left + (right - left) / 2;
+            // Treat matrix as a sorted 1D array
+            int row = mid / cols;  // Number of complete rows before this index
+            int col = mid % cols;  // Position within the current row
 
-            int row = mid / cols;
-            int col = mid % cols;
-
-            int value = matrix[row
-            ][col
-            ];
-
+            int value = matrix[row][col];
             if (value == target) {
                 return true;
             }
-
             if (value < target) {
                 left = mid + 1;
             } else {
                 right = mid - 1;
             }
         }
-
         return false;
     }
 }
@@ -1031,30 +1013,22 @@ after every comparison.
 
 ```java id="bsa8"
 class Solution {
-
     public int search(int[] nums, int target) {
-
         int left = 0;
         int right = nums.length - 1;
 
         while (left <= right) {
-
-            int mid =
-                left + (right - left) / 2;
-
-            if (nums[mid
-            ] == target) {
+            int mid = left + (right - left) / 2;
+            if (nums[mid] == target) {
                 return mid;
             }
 
-            if (nums[mid
-            ] < target) {
+            if (nums[mid] < target) {
                 left = mid + 1;
             } else {
                 right = mid - 1;
             }
         }
-
         return -1;
     }
 }
@@ -1231,32 +1205,24 @@ Single element lies left
 
 ```java id="sea11"
 class Solution {
-
     public int singleNonDuplicate(int[] nums) {
-
         int left = 0;
         int right = nums.length - 1;
 
         while (left < right) {
-
-            int mid =
-                left + (right - left) / 2;
-
+            int mid = left + (right - left) / 2;
+            // If mid is odd, move it back to the previous even index.
             if (mid % 2 == 1) {
                 mid--;
             }
-
-            if (nums[mid
-            ] == nums[mid + 1
-            ]) {
+            // Check whether the pair is intact
+            if (nums[mid] == nums[mid + 1]) {
                 left = mid + 2;
             } else {
                 right = mid;
             }
         }
-
-        return nums[left
-        ];
+        return nums[left];
     }
 }
 ```
@@ -1421,20 +1387,13 @@ Perfect for Binary Search.
 
 ```java id="kmp6"
 class Solution {
-
     public int findKthPositive(int[] arr, int k) {
-
         int left = 0;
         int right = arr.length - 1;
 
         while (left <= right) {
-
-            int mid =
-                left + (right - left) / 2;
-
-            int missing =
-                arr[mid
-            ] - (mid + 1);
+            int mid = left + (right - left) / 2;
+            int missing = arr[mid] - (mid + 1);
 
             if (missing < k) {
                 left = mid + 1;
@@ -1442,7 +1401,6 @@ class Solution {
                 right = mid - 1;
             }
         }
-
         return left + k;
     }
 }
@@ -2598,28 +2556,18 @@ Peak left including mid
 
 ```java id="mount7"
 class Solution {
-
     public int peakIndexInMountainArray(int[] arr) {
-
         int left = 0;
         int right = arr.length - 1;
-
         while (left < right) {
+            int mid = left + (right - left) / 2;
 
-            int mid =
-                left + (right - left) / 2;
-
-            if (arr[mid
-            ] < arr[mid + 1
-            ]) {
-
+            if (arr[mid] < arr[mid + 1]) {
                 left = mid + 1;
             } else {
-
                 right = mid;
             }
         }
-
         return left;
     }
 }
@@ -2765,90 +2713,42 @@ Descending order
 
 ```java id="mount19"
 class Solution {
-
-    public int findInMountainArray(
-            int target,
-            MountainArray mountainArr) {
-
+    public int findInMountainArray(int target, MountainArray mountainArr) {
         int n = mountainArr.length();
-
         int peak = findPeak(mountainArr, n);
 
-        int leftResult =
-                binarySearch(
-                        mountainArr,
-        0,
-                        peak,
-                        target,
-                        true);
+        int leftResult = binarySearch(mountainArr, 0, peak, target, true);
+        if (leftResult != -1) return leftResult;
 
-        if (leftResult != -1) {
-            return leftResult;
-        }
-
-        return binarySearch(
-                mountainArr,
-                peak + 1,
-                n - 1,
-                target,
-                false);
+        return binarySearch(mountainArr, peak + 1, n - 1, target, false);
     }
 
-    private int findPeak(
-            MountainArray arr,
-            int n) {
-
-        int left = 0;
-        int right = n - 1;
+    private int findPeak(MountainArray arr, int n) {
+        int left = 0, right = n - 1;
 
         while (left < right) {
+            int mid = left + (right - left) / 2;
 
-            int mid =
-                    left + (right - left) / 2;
-
-            if (arr.get(mid)
-                    < arr.get(mid + 1)) {
-
-                left = mid + 1;
-            } else {
-
-                right = mid;
-            }
+            if (arr.get(mid) < arr.get(mid + 1)) left = mid + 1;
+            else right = mid;
         }
 
         return left;
     }
 
-    private int binarySearch(
-            MountainArray arr,
-            int left,
-            int right,
-            int target,
-            boolean ascending) {
-
+    private int binarySearch(MountainArray arr, int left, int right, int target, boolean ascending) {
         while (left <= right) {
-
-            int mid =
-                    left + (right - left) / 2;
-
+            int mid = left + (right - left) / 2;
             int value = arr.get(mid);
 
-            if (value == target) {
-                return mid;
-            }
+            if (value == target) return mid;
 
             if (ascending) {
-
-                if (value < target)
-                    left = mid + 1;
-                else
-                    right = mid - 1;
+                if (value < target) left = mid + 1;
+                else right = mid - 1;
             } else {
-
-                if (value < target)
-                    right = mid - 1;
-                else
-                    left = mid + 1;
+                if (value < target) right = mid - 1;
+                else left = mid + 1;
             }
         }
 
@@ -3050,6 +2950,1042 @@ Minimize → search for the first valid value.
 Maximize → search for the last valid value.
 
 That's the real reason, not the word "maximize" itself. The underlying idea is whether a successful mid should make you search left (smaller answers) or right (larger answers).
+
+# **Binary Search on Answer: Aggressive Cows & Painter's Partition**
+
+Both problems are important Binary Search on Answer patterns for coding interviews.
+
+The most important thing is to understand that **both problems use binary search, but their optimization goals are opposite.**
+
+Problem 1
+
+**Aggressive Cows**
+
+# **Maximize the minimum distance**
+
+Place cows in stalls such that the minimum distance between any two cows is as large as possible.
+
+Problem 2
+
+**Painter's Partition**
+
+# **Minimize the maximum workload**
+
+Divide boards among painters such that the maximum workload assigned to any painter is as small as possible.
+
+Let's understand both problems using the same DSA learning structure: problem understanding, brute force, optimized approach, intuition, algorithm, Java code, dry run, and complexity.
+
+# **1. Aggressive Cows**
+
+## **A. Understand the problem**
+
+You are given an array representing the positions of stalls and an integer `k` representing the number of cows.
+
+You need to place `k` cows in these stalls such that the **minimum distance between any two cows is maximized**.
+
+Important conditions:
+
+- Each stall can accommodate at most one cow.
+- Cows must be placed in different stalls.
+- We want to maximize the minimum distance between cows.
+
+Example:
+
+```
+int[] stalls = {1, 2, 4, 8, 9};
+int k = 3;
+```
+
+We have 5 stalls and need to place 3 cows.
+
+[Aggressive Cows Leetcode Solution](https://images.openai.com/static-rsc-4/Mf5tpNgFq93kO21A4fEJKBd4EiWmqYqJs_Hrl-HGjykpMmiJQEMo5nb_HyHOG_vVFHK5Qe8yvIa3QCIWcxfXdBCsgeUHfpEQ0k_i_w70KCYtSZMobr0s7JJiJLPmVfRvJcSOgQQVhDVImxhfIKk9oHp21qWlUyOMNJHvg5AdgDU?purpose=inline)
+
+[read.learnyard.com](https://read.learnyard.com/dsa/aggressive-cows-leetcode-solution/?utm_source=chatgpt.com)
+
+One possible arrangement:
+
+```
+Position:  1   2   4   8   9
+Cow:       C       C       C
+```
+
+Cows are placed at positions:
+
+```
+1, 4, 8
+```
+
+Distances:
+
+```
+4 - 1 = 3
+8 - 4 = 4
+```
+
+Minimum distance:
+
+```
+min(3, 4) = 3
+```
+
+Our objective is to maximize this minimum distance.
+
+**Answer = 3**
+
+## **B. Brute Force Approach**
+
+### **Intuition**
+
+What are we actually trying to find?
+
+We are trying to find the largest minimum distance possible between cows.
+
+Instead of immediately using binary search, we can try every possible distance.
+
+For example:
+
+```
+Distance = 1 → Can we place 3 cows? Yes
+Distance = 2 → Can we place 3 cows? Yes
+Distance = 3 → Can we place 3 cows? Yes
+Distance = 4 → Can we place 3 cows? No
+```
+
+Therefore, the maximum valid distance is 3.
+
+### **Algorithm**
+
+1. Sort the stall positions.
+2. Find the maximum possible distance: `max(stalls) - min(stalls)`.
+3. Try every distance from 1 to maximum distance.
+4. For each distance, greedily check whether we can place all `k` cows.
+5. Keep the largest valid distance.
+
+### **Java Code — Brute Force**
+
+```
+
+import java.util.Arrays;
+
+class Solution {
+
+    public int aggressiveCows(int[] stalls, int k) {
+
+        Arrays.sort(stalls);
+
+        int maxDistance =
+            stalls[stalls.length - 1] - stalls[0];
+
+        int answer = 0;
+
+        for (int distance = 1;
+             distance <= maxDistance;
+             distance++) {
+
+            if (canPlace(stalls, k, distance)) {
+                answer = distance;
+            } else {
+                break;
+            }
+        }
+
+        return answer;
+    }
+
+    private boolean canPlace(
+        int[] stalls,
+        int k,
+        int distance
+    ) {
+        int cowsPlaced = 1;
+        int lastPosition = stalls[0];
+
+        for (int i = 1; i < stalls.length; i++) {
+
+            if (stalls[i] - lastPosition >= distance) {
+
+                cowsPlaced++;
+                lastPosition = stalls[i];
+            }
+
+            if (cowsPlaced >= k) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+```
+
+**Why greedy placement?**
+
+We place the first cow in the first stall, then place every next cow in the earliest stall that satisfies the required distance.
+
+Why earliest?
+
+Because placing a cow as early as possible leaves maximum available space for the remaining cows.
+
+### **Complexity**
+
+Let:
+
+- `n` = number of stalls.
+- `D` = maximum distance between the first and last stall.
+
+| Operation            | Complexity             |
+| -------------------- | ---------------------- |
+| Sorting              | O(n log n)             |
+| Trying all distances | O(D)                   |
+| Feasibility check    | O(n)                   |
+| Total time           | O(n log n + D × n)     |
+| Auxiliary space      | O(1) excluding sorting |
+
+This brute force approach is inefficient when stall positions are very large.
+
+## **C. Efficient Approach — Binary Search on Answer**
+
+### **Intuition**
+
+Instead of checking every possible distance, we use binary search.
+
+Ask yourself:
+
+**If I can place all cows with a minimum distance of 3, can I also place them with a minimum distance of 2?**
+
+Yes.
+
+**If I cannot place all cows with a minimum distance of 4, can I place them with a minimum distance of 5?**
+
+No.
+
+This gives us a monotonic pattern.
+
+**Feasibility pattern**
+
+**1**
+
+**2**
+
+**3**
+
+**4**
+
+**5**
+
+**6**
+
+**7**
+
+**8**
+
+Possible
+
+Not possible
+
+Green = valid distance. Red = invalid distance.
+
+Therefore, binary search can find the maximum valid distance.
+
+### **Binary Search range**
+
+```
+int low = 1;
+int high = stalls[n - 1] - stalls[0];
+```
+
+Why?
+
+- Minimum distance is 1 because stalls are distinct integer positions.
+- Maximum distance cannot exceed the distance between the first and last stall.
+
+### **Java Code — Optimized**
+
+```
+
+import java.util.Arrays;
+
+class Solution {
+
+    public int aggressiveCows(int[] stalls, int k) {
+
+        Arrays.sort(stalls);
+
+        int low = 1;
+        int high = stalls[stalls.length - 1] - stalls[0];
+
+        int answer = 0;
+
+        while (low <= high) {
+
+            int mid = low + (high - low) / 2;
+
+            if (canPlace(stalls, k, mid)) {
+
+                answer = mid;
+                low = mid + 1;
+
+            } else {
+
+                high = mid - 1;
+            }
+        }
+
+        return answer;
+    }
+
+    private boolean canPlace(
+        int[] stalls,
+        int k,
+        int distance
+    ) {
+
+        int cowsPlaced = 1;
+        int lastPosition = stalls[0];
+
+        for (int i = 1; i < stalls.length; i++) {
+
+            if (stalls[i] - lastPosition >= distance) {
+
+                cowsPlaced++;
+                lastPosition = stalls[i];
+            }
+
+            if (cowsPlaced >= k) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+```
+
+### **Understand&#x20;**`canPlace()`**&#x20;deeply**
+
+```
+int cowsPlaced = 1;
+int lastPosition = stalls[0];
+```
+
+Why start with 1 cow?
+
+Because we automatically place the first cow in the first stall.
+
+Why `lastPosition`?
+
+We need to remember where we placed the previous cow so that we can calculate the distance from the next cow.
+
+```
+if (stalls[i] - lastPosition >= distance)
+```
+
+This checks whether the current stall is far enough from the previous cow.
+
+If yes:
+
+```
+cowsPlaced++;
+lastPosition = stalls[i];
+```
+
+We place another cow and update the last position.
+
+**Important:** We update `lastPosition` only when a cow is actually placed.
+
+### **Dry Run**
+
+Input:
+
+```
+stalls = [1, 2, 4, 8, 9]
+k = 3
+```
+
+Sorted stalls:
+
+```
+[1, 2, 4, 8, 9]
+```
+
+| Iteration | Low | High | Mid | Feasible? | Action              |
+| --------- | --- | ---- | --- | --------- | ------------------- |
+| 1         | 1   | 8    | 4   | No        | high = 3            |
+| 2         | 1   | 3    | 2   | Yes       | answer = 2, low = 3 |
+| 3         | 3   | 3    | 3   | Yes       | answer = 3, low = 4 |
+
+Loop stops.
+
+Final answer: 3
+
+### **Complexity**
+
+| Complexity        | Value                  |
+| ----------------- | ---------------------- |
+| Sorting           | O(n log n)             |
+| Binary search     | O(log D)               |
+| Feasibility check | O(n)                   |
+| Total time        | O(n log n + n log D)   |
+| Auxiliary space   | O(1) excluding sorting |
+
+# **2. Painter's Partition Problem**
+
+Now let's understand the opposite optimization problem.
+
+## **A. Understand the problem**
+
+You are given:
+
+- An array representing the length of boards.
+- An integer `k` representing the number of painters.
+
+Each painter can paint only **contiguous boards**.
+
+All painters work at the same speed, and the time required to paint a board is proportional to its length.
+
+Your task is to divide the boards among `k` painters such that the **maximum workload assigned to any painter is minimized**.
+
+Important conditions:
+
+- Each painter gets a continuous sequence of boards.
+- A board cannot be divided between painters.
+- Every board must be painted.
+- We want to minimize the maximum total length assigned to a painter.
+
+### **Example**
+
+```
+int[] boards = {10, 20, 30, 40};
+int k = 2;
+```
+
+We have:
+
+- 4 boards.
+- 2 painters.
+- Both painters must receive contiguous boards.
+
+One possible distribution:
+
+**Painter 1**
+
+# **10**
+
+# **20**
+
+# **30**
+
+Total workload = 10 + 20 + 30 = 60
+
+**Painter 2**
+
+# **40**
+
+Total workload = 40
+
+**Maximum workload**
+
+# **60**
+
+Our objective is to minimize:
+
+\\[ \max(60,40)=60 \\]
+
+**Answer = 60**
+
+## **B. Brute Force Approach**
+
+### **Intuition**
+
+What are we trying to minimize?
+
+The maximum workload assigned to any painter.
+
+Let's try different maximum workload limits.
+
+```
+Maximum workload = 40 → Not possible
+Maximum workload = 50 → Not possible
+Maximum workload = 60 → Possible
+Maximum workload = 70 → Possible
+Maximum workload = 80 → Possible
+```
+
+The smallest valid maximum workload is 60.
+
+### **How do we check whether a workload is possible?**
+
+Suppose:
+
+```
+boards = [10, 20, 30, 40];
+k = 2;
+maxWorkload = 60;
+```
+
+We assign boards sequentially.
+
+```
+Painter 1:
+10 + 20 + 30 = 60
+
+Painter 2:
+40
+```
+
+Two painters are sufficient.
+
+Now suppose:
+
+```
+maxWorkload = 50;
+```
+
+```
+Painter 1:
+10 + 20 = 30
+
+Painter 2:
+30
+
+Painter 3:
+40
+```
+
+We need 3 painters, but only 2 are available.
+
+Therefore, 50 is not possible.
+
+### **Algorithm**
+
+1. Find the maximum board length.
+2. Find the sum of all board lengths.
+3. Try every possible maximum workload from `max(boards)` to `sum(boards)`.
+4. For each workload, calculate how many painters are required.
+5. If the required painters are at most `k`, save the answer.
+6. Return the minimum valid workload.
+
+### **Java Code — Brute Force**
+
+```
+
+class Solution {
+
+    public long painterPartition(int[] boards, int k) {
+
+        long low = 0;
+        long high = 0;
+
+        for (int board : boards) {
+            low = Math.max(low, board);
+            high += board;
+        }
+
+        long answer = high;
+
+        for (long limit = low; limit <= high; limit++) {
+
+            if (canPaint(boards, k, limit)) {
+                answer = limit;
+                break;
+            }
+        }
+
+        return answer;
+    }
+
+    private boolean canPaint(
+        int[] boards,
+        int k,
+        long limit
+    ) {
+
+        int painters = 1;
+        long currentWorkload = 0;
+
+        for (int board : boards) {
+
+            if (currentWorkload + board <= limit) {
+
+                currentWorkload += board;
+
+            } else {
+
+                painters++;
+                currentWorkload = board;
+            }
+
+            if (painters > k) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+
+```
+
+### **Complexity**
+
+Let:
+
+- `n` = number of boards.
+- `S` = sum of all board lengths.
+- `M` = maximum board length.
+
+| Operation             | Complexity             |
+| --------------------- | ---------------------- |
+| Finding range         | O(n)                   |
+| Trying every workload | O(S - M + 1)           |
+| Feasibility check     | O(n)                   |
+| Total time            | O(n + (S - M + 1) × n) |
+| Auxiliary space       | O(1)                   |
+
+This is inefficient when the sum of board lengths is large.
+
+## **C. Efficient Approach — Binary Search on Answer**
+
+### **Intuition**
+
+Instead of checking every possible workload, we use binary search.
+
+Think about this:
+
+**If we can paint all boards using 2 painters with a maximum workload of 60, can we also do it with a maximum workload of 70?**
+
+Yes.
+
+**If we cannot paint all boards with a maximum workload of 50, can we do it with a maximum workload of 40?**
+
+No.
+
+The pattern is:
+
+- Smaller maximum workload → More painters required.
+- Larger maximum workload → Fewer painters required.
+
+This gives us a monotonic property.
+
+**Feasibility pattern**
+
+**40**
+
+**50**
+
+**60**
+
+**70**
+
+**80**
+
+**90**
+
+**100**
+
+Not possible
+
+Possible
+
+We need the minimum feasible workload, so we search for the first valid value.
+
+This is the opposite of Aggressive Cows.
+
+### **Binary Search Range**
+
+```
+long low = max(boards);
+long high = sum(boards);
+```
+
+**Why&#x20;**`low = maximum board length`**?**
+
+Because a board cannot be divided between painters.
+
+If the largest board is 40, at least one painter must paint all 40 units of that board.
+
+Therefore, the maximum workload cannot be less than 40.
+
+**Why&#x20;**`high = sum(boards)`**?**
+
+In the worst case, one painter paints every board.
+
+So the maximum workload cannot exceed the sum of all boards.
+
+### **Java Code — Optimized**
+
+```
+
+class Solution {
+
+    public long painterPartition(int[] boards, int k) {
+
+        long low = 0;
+        long high = 0;
+
+        for (int board : boards) {
+
+            low = Math.max(low, board);
+            high += board;
+        }
+
+        long answer = high;
+
+        while (low <= high) {
+
+            long mid = low + (high - low) / 2;
+
+            if (canPaint(boards, k, mid)) {
+
+                answer = mid;
+                high = mid - 1;
+
+            } else {
+
+                low = mid + 1;
+            }
+        }
+
+        return answer;
+    }
+
+    private boolean canPaint(
+        int[] boards,
+        int k,
+        long limit
+    ) {
+
+        int painters = 1;
+        long currentWorkload = 0;
+
+        for (int board : boards) {
+
+            if (currentWorkload + board <= limit) {
+
+                currentWorkload += board;
+
+            } else {
+
+                painters++;
+                currentWorkload = board;
+            }
+
+            if (painters > k) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+
+```
+
+### **Understand&#x20;**`canPaint()`**&#x20;deeply**
+
+This function answers:
+
+**Can we paint all boards using at most&#x20;**`k`**&#x20;painters if each painter can handle a maximum workload of&#x20;**`limit`**?**
+
+Let's understand each statement.
+
+**1. Initialize painters**
+
+```
+int painters = 1;
+long currentWorkload = 0;
+```
+
+We start with one painter and zero assigned workload.
+
+**2. Check whether the current board fits**
+
+```
+if (currentWorkload + board <= limit) {
+    currentWorkload += board;
+}
+```
+
+If the current painter can handle the next board without exceeding the limit, assign it to that painter.
+
+Example:
+
+```
+limit = 60
+
+Current workload = 30
+Next board = 20
+
+30 + 20 = 50 <= 60
+```
+
+So we assign that board to the current painter.
+
+**3. If the board does not fit, assign it to another painter**
+
+```
+else {
+    painters++;
+    currentWorkload = board;
+}
+```
+
+Example:
+
+```
+limit = 50
+
+Current workload = 30
+Next board = 30
+
+30 + 30 = 60 > 50
+```
+
+The current painter cannot paint this board.
+
+We assign it to a new painter.
+
+Notice that we reset:
+
+```
+currentWorkload = board;
+```
+
+We don't reset it to zero because the current board is already assigned to the new painter.
+
+**4. Check whether we exceeded the available painters**
+
+```
+if (painters > k) {
+    return false;
+}
+```
+
+If we need more painters than available, the current workload limit is not feasible.
+
+Otherwise, after processing every board, return true.
+
+## **D. Complete Dry Run**
+
+Input:
+
+```
+boards = [10, 20, 30, 40];
+k = 2;
+```
+
+Initial range:
+
+```
+low = 40
+high = 100
+```
+
+**Binary search iterations**
+
+**Iteration 1**
+
+Possible
+
+low = 40, high = 100
+
+# **mid = 70**
+
+Painter 1: 10 + 20 + 30 = 60
+
+Painter 2: 40
+
+2 painters needed → Save 70
+
+Search left: high = 69
+
+**Iteration 2**
+
+Not possible
+
+low = 40, high = 69
+
+# **mid = 54**
+
+Painter 1: 10 + 20 = 30
+
+Painter 2: 30
+
+Painter 3: 40
+
+3 painters needed → Not possible
+
+Search right: low = 55
+
+**Iteration 3**
+
+Possible
+
+low = 55, high = 69
+
+# **mid = 62**
+
+Painter 1: 10 + 20 + 30 = 60
+
+Painter 2: 40
+
+2 painters needed → Save 62
+
+Search left: high = 61
+
+**Iteration 4**
+
+Not possible
+
+low = 55, high = 61
+
+# **mid = 58**
+
+Painter 1: 10 + 20 = 30
+
+Painter 2: 30
+
+Painter 3: 40
+
+3 painters needed → Not possible
+
+Search right: low = 59
+
+**Iteration 5**
+
+Possible
+
+low = 59, high = 61
+
+# **mid = 60**
+
+Painter 1: 10 + 20 + 30 = 60
+
+Painter 2: 40
+
+2 painters needed → Save 60
+
+Search left: high = 59
+
+**Final answer**
+
+# **60**
+
+Loop terminates because low = 59 and high = 59? Actually after the last iteration, high becomes 59, so low = 59 and high = 59. One final check at 59 is required.
+
+**Correction to the iteration sequence:** At the last step, 59 is checked next. With a limit of 59, the painters need 3 painters, so it is infeasible. Then `low = 60`, `high = 59`, and the loop terminates. The final answer remains 60.
+
+### **Complexity**
+
+| Complexity           | Value                 |
+| -------------------- | --------------------- |
+| Finding search range | O(n)                  |
+| Binary search        | O(log(S - M + 1))     |
+| Feasibility check    | O(n)                  |
+| Total time           | O(n × log(S - M + 1)) |
+| Auxiliary space      | O(1)                  |
+
+Where `S` is the sum of boards and `M` is the maximum board length.
+
+# **3. Most Important: Compare Both Problems**
+
+This is where you should develop pattern recognition for interviews.
+
+## **Aggressive Cows vs Painter's Partition**
+
+| Concept                        | Aggressive Cows                  | Painter's Partition        |
+| ------------------------------ | -------------------------------- | -------------------------- |
+| Objective                      | Maximize minimum distance        | Minimize maximum workload  |
+| Binary search                  | Maximum feasible                 | Minimum feasible           |
+| Search direction if possible   | Right                            | Left                       |
+| Search direction if impossible | Left                             | Right                      |
+| Search range                   | 1 to max position − min position | Max board to sum of boards |
+| Feasibility condition          | Cows placed ≥ k                  | Painters needed ≤ k        |
+| Greedy strategy                | Place cows as early as possible  | Fill painter until limit   |
+| Sorting                        | Required                         | Not required               |
+
+## **4. The binary search template to remember**
+
+**Pattern 1: Find maximum feasible answer**
+
+Used in:
+
+- Aggressive Cows
+- Maximum Candies Allocated to K Children
+- Magnetic Force Between Two Balls
+
+```
+while (low <= high) {
+
+    int mid = low + (high - low) / 2;
+
+    if (isPossible(mid)) {
+
+        answer = mid;
+        low = mid + 1;  // Search right
+
+    } else {
+
+        high = mid - 1; // Search left
+    }
+}
+```
+
+**Pattern 2: Find minimum feasible answer**
+
+Used in:
+
+- Painter's Partition
+- Book Allocation
+- Split Array Largest Sum
+- Capacity to Ship Packages Within D Days
+
+```
+while (low <= high) {
+
+    int mid = low + (high - low) / 2;
+
+    if (isPossible(mid)) {
+
+        answer = mid;
+        high = mid - 1; // Search left
+
+    } else {
+
+        low = mid + 1;  // Search right
+    }
+}
+```
+
+## **5. How to identify Binary Search on Answer in an interview?**
+
+Ask yourself these four questions:
+
+1. Am I trying to maximize or minimize some value?
+2. Can I guess an answer and write a function to check whether it is possible?
+3. If one answer is possible, are all larger or smaller answers also possible?
+4. Can I efficiently check feasibility using greedy logic?
+
+If the answer to these questions is yes, Binary Search on Answer is a strong candidate.
+
+## **6. Important edge cases to remember**
+
+| Problem             | Edge case          | Expected behavior                          |
+| ------------------- | ------------------ | ------------------------------------------ |
+| Aggressive Cows     | `k = 2`            | Maximum distance between two stalls        |
+| Aggressive Cows     | `k = n`            | Minimum gap between adjacent sorted stalls |
+| Aggressive Cows     | Unsorted positions | Sort before checking                       |
+| Painter's Partition | `k = 1`            | One painter paints all boards              |
+| Painter's Partition | `k = n`            | Each painter paints one board              |
+| Painter's Partition | Largest board      | Cannot assign less than the largest board  |
+| Painter's Partition | Large sum          | Use `long` to prevent overflow             |
+
+**Important distinction:** The painter feasibility function checks whether we need *at most* `k` painters. For the standard problem, where `1 <= k <= n` and board lengths are positive, this is equivalent to using exactly `k` painters because a contiguous group can be split further.
+
+---
+---
 
 # 10. Split Array Largest Sum (LeetCode 410)
 
@@ -3306,9 +4242,7 @@ Binary search the maximum allowed distance `D`.
 For every gap:
 
 ```text
-gap = stations[i
-] - stations[i-1
-]
+gap = stations[i] - stations[i-1]
 ```
 
 Number of stations needed:
@@ -3339,20 +4273,13 @@ Try smaller distance.
 
 ```java
 class Solution {
-
     public double minmaxGasDist(int[] stations, int k) {
-
         double low = 0;
         double high = 0;
-
         for (int i = 1; i < stations.length; i++) {
-            high = Math.max(high, stations[i
-            ] - stations[i - 1
-            ]);
+            high = Math.max(high, stations[i] - stations[i - 1]);
         }
-
         while (high - low > 1e-6) {
-
             double mid = low + (high - low) / 2;
 
             if (canPlace(stations, k, mid)) {
@@ -3361,30 +4288,23 @@ class Solution {
                 low = mid;
             }
         }
-
         return high;
     }
 
     private boolean canPlace(int[] stations, int k, double dist) {
-
         int required = 0;
-
         for (int i = 1; i < stations.length; i++) {
+            double gap = stations[i] - stations[i - 1];
 
-            double gap = stations[i
-            ] - stations[i - 1
-            ];
-
-            required += (int)(gap / dist);
+            required += (int) (gap / dist);
 
             if (gap % dist == 0) {
                 required--;
             }
-
-            if (required > k)
+            if (required > k) {
                 return false;
+            }
         }
-
         return true;
     }
 }
@@ -3925,50 +4845,35 @@ This creates a monotonic search space.
 
 ```java
 class Solution {
-
     public int maximumCandies(int[] candies, long k) {
-
         int low = 1;
         int high = 0;
 
         for (int candy : candies) {
             high = Math.max(high, candy);
         }
-
         int answer = 0;
 
         while (low <= high) {
-
             int mid = low + (high - low) / 2;
-
             if (canAllocate(candies, k, mid)) {
-
                 answer = mid;
                 low = mid + 1;
             } else {
-
                 high = mid - 1;
             }
         }
-
         return answer;
     }
-
-    private boolean canAllocate(int[] candies,
-                                long k,
-                                int candiesPerChild) {
-
+    private boolean canAllocate(int[] candies, long k, int candiesPerChild) {
         long childrenServed = 0;
 
         for (int candy : candies) {
-
             childrenServed += candy / candiesPerChild;
-
             if (childrenServed >= k) {
                 return true;
             }
         }
-
         return false;
     }
 }
@@ -4734,28 +5639,22 @@ This reduces the search space by half every iteration.
 
 ```java
 class Solution {
-
     public int[] searchRange(int[] nums, int target) {
         int first = findFirst(nums, target);
         int last = findLast(nums, target);
-
-        return new int[]{first, last
-        };
+        return new int[]{first, last};
     }
 
     private int findFirst(int[] nums, int target) {
         int low = 0, high = nums.length - 1;
         int ans = -1;
-
         while (low <= high) {
             int mid = low + (high - low) / 2;
 
-            if (nums[mid
-            ] == target) {
+            if (nums[mid] == target) {
                 ans = mid;
                 high = mid - 1;
-            } else if (nums[mid
-            ] < target) {
+            } else if (nums[mid] < target) {
                 low = mid + 1;
             } else {
                 high = mid - 1;
@@ -4768,22 +5667,18 @@ class Solution {
     private int findLast(int[] nums, int target) {
         int low = 0, high = nums.length - 1;
         int ans = -1;
-
         while (low <= high) {
             int mid = low + (high - low) / 2;
 
-            if (nums[mid
-            ] == target) {
+            if (nums[mid] == target) {
                 ans = mid;
                 low = mid + 1;
-            } else if (nums[mid
-            ] < target) {
+            } else if (nums[mid] < target) {
                 low = mid + 1;
             } else {
                 high = mid - 1;
             }
         }
-
         return ans;
     }
 }
@@ -5598,24 +6493,14 @@ Counting becomes O(n).
 
 ```java
 class Solution {
-
     public int kthSmallest(int[][] matrix, int k) {
-
         int n = matrix.length;
 
-        int low = matrix[
-            0
-        ][
-            0
-        ];
-        int high = matrix[n - 1
-        ][n - 1
-        ];
+        int low = matrix[0][0];
+        int high = matrix[n - 1][n - 1];
 
         while (low < high) {
-
             int mid = low + (high - low) / 2;
-
             int count = countLessOrEqual(matrix, mid);
 
             if (count >= k) {
@@ -5624,31 +6509,23 @@ class Solution {
                 low = mid + 1;
             }
         }
-
         return low;
     }
 
     private int countLessOrEqual(int[][] matrix, int target) {
-
         int n = matrix.length;
 
         int row = n - 1;
         int col = 0;
-
         int count = 0;
-
         while (row >= 0 && col < n) {
-
-            if (matrix[row
-            ][col
-            ] <= target) {
+            if (matrix[row][col] <= target) {
                 count += row + 1;
                 col++;
             } else {
                 row--;
             }
         }
-
         return count;
     }
 }

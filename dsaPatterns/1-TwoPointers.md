@@ -131,7 +131,7 @@ O(n²)
 O(1)
 
 ## Most Efficient Approach
-```
+```java
 class Solution {
     public int maxArea(int[] height) {
         
@@ -360,40 +360,36 @@ This lets us calculate the answer in **one pass**.
 
 ```java
 class Solution {
-
     public int trap(int[] height) {
         if (height == null || height.length < 3) {
             return 0;
         }
-
         int left = 0;
         int right = height.length - 1;
-
         int leftMax = 0;
         int rightMax = 0;
-
         int water = 0;
 
         while (left < right) {
-
+            // Process the shorter side because it limits the water level.
             if (height[left] <= height[right]) {
-
+                // Current bar is the tallest seen from the left.
                 if (height[left] >= leftMax) {
                     leftMax = height[left];
                 } else {
+                    // Current bar is lower than leftMax, so water is trapped.
                     water += leftMax - height[left];
                 }
-
                 left++;
-
             } else {
-
+                // Process the right side because it is shorter.
                 if (height[right] >= rightMax) {
+                    // Current bar is the tallest seen from the right.
                     rightMax = height[right];
                 } else {
+                    // Current bar is lower than rightMax, so water is trapped.
                     water += rightMax - height[right];
                 }
-
                 right--;
             }
         }
@@ -916,25 +912,16 @@ class Solution {
     public int[] twoSum(int[] nums, int target) {
         // Stores number -> index
         HashMap<Integer, Integer> map = new HashMap<>();
-
         for (int i = 0; i < nums.length; i++) {
-
-            int complement = target - nums[i
-            ];
+            int complement = target - nums[i];
 
             // If complement already exists
             if (map.containsKey(complement)) {
-
-                return new int[]{
-                    map.get(complement),
-                    i
-                };
+                return new int[]{ map.get(complement), i };
             }
             // Store current number and index
-            map.put(nums[i
-            ], i);
+            map.put(nums[i], i);
         }
-
         return new int[]{-1,-1};
     }
 }
@@ -2296,33 +2283,23 @@ Use **Floyd's Cycle Detection Algorithm**.
 
 ---
 ```java
-
 class Solution {
     public int findDuplicate(int[] nums) {
-        int slow = nums[
-            0
-        ];
-        int fast = nums[
-            0
-        ];
+        int slow = nums[0];
+        int fast = nums[0];
 
+        // Phase 1: Detect cycle
         do {
-            slow = nums[slow
-            ];
-            fast = nums[nums[fast
-                ]
-            ];
+            slow = nums[slow];
+            fast = nums[nums[fast]];
         } while (slow != fast);
 
-        slow = nums[
-            0
-        ];
+        // Phase 2: Find cycle entrance (duplicate number)
+        slow = nums[0];
 
         while (slow != fast) {
-            slow = nums[slow
-            ];
-            fast = nums[fast
-            ];
+            slow = nums[slow];
+            fast = nums[fast];
         }
 
         return slow;
@@ -3340,20 +3317,14 @@ class Solution {
         if (nums.length <= 2) {
             return nums.length;
         }
-
         int k = 2;
 
         for (int i = 2; i < nums.length; i++) {
-            if (nums[i
-            ] != nums[k - 2
-            ]) {
-                nums[k
-                ] = nums[i
-                ];
+            if (nums[i] != nums[k - 2]) {
+                nums[k] = nums[i];
                 k++;
             }
         }
-
         return k;
     }
 }
@@ -3571,32 +3542,22 @@ class Solution {
         int high = nums.length - 1;
 
         while (mid <= high) {
-
-            if (nums[mid
-            ] == 0) {
+            if (nums[mid] == 0) {
                 swap(nums, low, mid);
                 low++;
                 mid++;
-            }
-            else if (nums[mid
-            ] == 1) {
+            } else if (nums[mid] == 1) {
                 mid++;
-            }
-            else {
+            } else {
                 swap(nums, mid, high);
                 high--;
             }
         }
     }
-
     private void swap(int[] nums, int i, int j) {
-        int temp = nums[i
-        ];
-        nums[i
-        ] = nums[j
-        ];
-        nums[j
-        ] = temp;
+        int temp = nums[i];
+        nums[i] = nums[j];
+        nums[j] = temp;
     }
 }
 ```
@@ -3763,14 +3724,12 @@ class Solution {
 
         for (int num : nums) {
             if (num != 0) {
-                nums[write++
-                ] = num;
+                nums[write++] = num;
             }
         }
 
         while (write < nums.length) {
-            nums[write++
-            ] = 0;
+            nums[write++] = 0;
         }
     }
 }
@@ -3936,31 +3895,23 @@ class Solution {
         int read = 0;
 
         while (read < chars.length) {
-
-            char current = chars[read
-            ];
+            char current = chars[read];
             int count = 0;
 
-            while (read < chars.length &&
-                   chars[read
-            ] == current) {
+            while (read < chars.length && chars[read] == current) {
                 read++;
                 count++;
             }
-
-            chars[write++
-            ] = current;
+            chars[write++] = current;
 
             if (count > 1) {
                 String freq = String.valueOf(count);
 
                 for (char ch : freq.toCharArray()) {
-                    chars[write++
-                    ] = ch;
+                    chars[write++] = ch;
                 }
             }
         }
-
         return write;
     }
 }
@@ -5246,7 +5197,6 @@ This ensures every palindrome is explored efficiently.
 
 ```java
 class Solution {
-    
     private int start = 0;
     private int maxLen = 0;
 
@@ -5256,7 +5206,6 @@ class Solution {
             expand(s, i, i); // Odd length palindrome
             expand(s, i, i + 1); // Even length palindrome
         }
-
         return s.substring(start, start + maxLen);
     }
 
@@ -5268,13 +5217,15 @@ class Solution {
                 maxLen = right - left + 1;
                 start = left;
             }
-
             left--;
             right++;
         }
     }
 }
 ```
+
+
+### O(n) T.C. - using Manchester's Algorithm
 
 ### Time Complexity
 
@@ -5430,16 +5381,13 @@ Unlike Problem 5, here we count every palindrome instead of tracking the longest
 
 ```java
 class Solution {
-
     public int countSubstrings(String s) {
-
         int count = 0;
 
         for (int i = 0; i < s.length(); i++) {
             count += expand(s, i, i); // Odd length
             count += expand(s, i, i + 1); // Even length
         }
-
         return count;
     }
 
@@ -5447,16 +5395,12 @@ class Solution {
 
         int count = 0;
 
-        while (left >= 0 &&
-               right < s.length() &&
-               s.charAt(left) == s.charAt(right)) {
-
+        while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {
             count++;
 
             left--;
             right++;
         }
-
         return count;
     }
 }
@@ -5596,22 +5540,22 @@ class Solution {
         int i = s.length() - 1;
 
         while (i >= 0) {
-
+            // 1. Skip spaces
             while (i >= 0 && s.charAt(i) == ' ') {
                 i--;
             }
-
+            // 2. Find word boundary
             int j = i;
 
             while (j >= 0 && s.charAt(j) != ' ') {
                 j--;
             }
-
+            // 3. Extract word
             if (i >= 0) {
                 result.append(s.substring(j + 1, i + 1));
                 result.append(" ");
             }
-
+            // 4. Move to previous word
             i = j;
         }
 
@@ -5719,19 +5663,13 @@ Swap the first and last characters, then move inward until pointers meet.
 ```java
 class Solution {
     public void reverseString(char[] s) {
-
         int left = 0;
         int right = s.length - 1;
 
         while (left < right) {
-
-            char temp = s[left
-            ];
-            s[left
-            ] = s[right
-            ];
-            s[right
-            ] = temp;
+            char temp = s[left];
+            s[left] = s[right];
+            s[right] = temp;
 
             left++;
             right--;
@@ -5838,36 +5776,25 @@ Swap vowels when both pointers stop.
 class Solution {
 
     public String reverseVowels(String s) {
-
         char[] arr = s.toCharArray();
 
         int left = 0;
         int right = arr.length - 1;
 
         while (left < right) {
-
-            while (left < right && !isVowel(arr[left
-            ])) {
+            while (left < right && !isVowel(arr[left])) {
                 left++;
             }
-
-            while (left < right && !isVowel(arr[right
-            ])) {
+            while (left < right && !isVowel(arr[right])) {
                 right--;
             }
-
-            char temp = arr[left
-            ];
-            arr[left
-            ] = arr[right
-            ];
-            arr[right
-            ] = temp;
+            char temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
 
             left++;
             right--;
         }
-
         return new String(arr);
     }
 
@@ -5981,29 +5908,21 @@ For every block:
 class Solution {
 
     public String reverseStr(String s, int k) {
-
         char[] arr = s.toCharArray();
 
         for (int start = 0; start < arr.length; start += 2 * k) {
-
             int left = start;
             int right = Math.min(start + k - 1, arr.length - 1);
 
             while (left < right) {
-
-                char temp = arr[left
-                ];
-                arr[left
-                ] = arr[right
-                ];
-                arr[right
-                ] = temp;
+                char temp = arr[left];
+                arr[left] = arr[right];
+                arr[right] = temp;
 
                 left++;
                 right--;
             }
         }
-
         return new String(arr);
     }
 }
